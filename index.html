@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  <!-- Google Fonts: Cinzel for headers, Sacramento for handwriting/letter, Inter for UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Premium Loader Screen -->
+  <div id="loader" class="loader-container">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <p class="loader-text">Preparing your celebration...</p>
+    </div>
+  </div>
+
+  <!-- Shared SVG Definitions for gradients and glows -->
+  <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+    <defs>
+      <!-- Premium Gold Metallic Gradient -->
+      <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D4AF37" />
+        <stop offset="20%" stop-color="#FFF3A8" />
+        <stop offset="40%" stop-color="#AA771C" />
+        <stop offset="60%" stop-color="#FDF6C7" />
+        <stop offset="80%" stop-color="#D4AF37" />
+        <stop offset="100%" stop-color="#8B6508" />
+      </linearGradient>
+      
+      <!-- Deep Purple/Violet Gradient for decorative elements -->
+      <linearGradient id="purple-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9D4EDD" />
+        <stop offset="50%" stop-color="#7B2CBF" />
+        <stop offset="100%" stop-color="#3C096C" />
+      </linearGradient>
+
+      <!-- Drop shadow filter for texts -->
+      <filter id="gold-glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="4" result="blur" />
+        <feComponentTransfer in="blur" result="glow">
+          <feFuncA type="linear" slope="0.6" />
+        </feComponentTransfer>
+        <feMerge>
+          <feMergeNode in="glow" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Background Ambient Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Navigation Dots Indicator (Floating) -->
+  <div class="nav-indicator">
+    <div class="dot active" data-page="0"></div>
+    <div class="dot" data-page="1"></div>
+    <div class="dot" data-page="2"></div>
+  </div>
+
+  <!-- Main Slider Wrapper -->
+  <div class="slider-container" id="slider">
+    
+    <!-- PAGE 1: GREETING & SURPRISE -->
+    <section class="slide-section active" id="page-1">
+      <div class="slide-content">
+        <!-- Curved Golden Greeting Text -->
+        <div class="greeting-header">
+          <svg viewBox="0 0 800 220" class="curved-svg">
+            <path id="text-curve" d="M100,180 Q400,60 700,180" fill="transparent" />
+            <text>
+              <textPath href="#text-curve" startOffset="50%" text-anchor="middle">
+                Happy Birthday
+              </textPath>
+            </text>
+          </svg>
+        </div>
+
+        <!-- Birthday Cat Media Framed -->
+        <div class="media-frame-wrapper">
+          <div class="media-frame-inner">
+            <img src="assets/birthday-cat.jpg" alt="Celebration Cat" class="media-image">
+          </div>
+          <!-- Decorative golden particle stars -->
+          <div class="sparkle sparkle-1"><i class="fa-solid fa-sparkles"></i></div>
+          <div class="sparkle sparkle-2"></div>
+          <div class="sparkle sparkle-3"></div>
+        </div>
+
+        <!-- Call to Action Surprise Button -->
+        <div class="action-wrapper">
+          <button id="surprise-btn" class="cta-btn">
+            <span>Click for surprise</span>
+            <div class="btn-glow"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: CELEBRATION VIDEO -->
+    <section class="slide-section" id="page-2">
+      <!-- Floating Emojis Background Container -->
+      <div class="emoji-shower-bg" id="emoji-container"></div>
+
+      <div class="slide-content">
+        <h2 class="section-title">A Special Celebration</h2>
+        
+        <!-- Video Player Frame -->
+        <div class="video-frame-wrapper">
+          <div class="video-container">
+            <video id="birthday-video" src="assets/hbd-video.mp4" loop playsinline></video>
+            
+            <!-- Custom Play/Pause Overlay -->
+            <div class="video-overlay" id="video-overlay">
+              <i class="fa-solid fa-play play-icon-huge"></i>
+            </div>
+
+            <!-- Custom Elegant Video Controls -->
+            <div class="custom-video-controls">
+              <button class="control-btn" id="video-play-btn" title="Play">
+                <i class="fa-solid fa-play"></i>
+              </button>
+              
+              <div class="video-progress-container" id="progress-container">
+                <div class="video-progress-bar" id="progress-bar"></div>
+              </div>
+
+              <div class="video-time" id="video-time">0:00 / 0:00</div>
+
+              <button class="control-btn" id="video-mute-btn" title="Mute">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+              
+              <button class="control-btn" id="video-fullscreen-btn" title="Fullscreen">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Page Button -->
+        <div class="action-wrapper">
+          <button id="message-btn" class="cta-btn secondary-btn">
+            <span>Read My Message</span>
+            <div class="btn-glow"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: ELEGANT FLORAL LETTER -->
+    <section class="slide-section" id="page-3">
+      <div class="slide-content">
+        <div class="letter-layout-wrapper">
+          
+          <!-- Elegant Flower Frame SVG Graphics -->
+          <div class="floral-frame-container">
+            <!-- Top Left Floral Ornament -->
+            <svg class="floral-svg top-left-floral" viewBox="0 0 150 150">
+              <path d="M 0 0 C 40 10, 80 40, 100 80 C 110 100, 100 120, 90 130 C 80 140, 60 130, 50 100 C 40 70, 10 30, 0 0 Z" fill="url(#purple-gradient)" opacity="0.3"/>
+              <!-- Vine -->
+              <path d="M 0 0 Q 80 20 120 120 T 150 150" fill="none" stroke="url(#gold-gradient)" stroke-width="2" stroke-linecap="round"/>
+              <!-- Flowers -->
+              <circle cx="80" cy="20" r="8" fill="url(#gold-gradient)" filter="url(#gold-glow)"/>
+              <circle cx="120" cy="120" r="10" fill="url(#purple-gradient)"/>
+              <circle cx="120" cy="120" r="4" fill="url(#gold-gradient)"/>
+              <!-- Leaves -->
+              <path d="M 40 10 Q 50 5 55 15 Z" fill="url(#gold-gradient)"/>
+              <path d="M 90 50 Q 105 50 100 65 Z" fill="url(#gold-gradient)"/>
+            </svg>
+
+            <!-- Bottom Right Floral Ornament -->
+            <svg class="floral-svg bottom-right-floral" viewBox="0 0 150 150">
+              <path d="M 150 150 C 110 140, 70 110, 50 70 C 40 50, 50 30, 60 20 C 70 10, 90 20, 100 50 C 110 80, 140 120, 150 150 Z" fill="url(#purple-gradient)" opacity="0.3"/>
+              <!-- Vine -->
+              <path d="M 150 150 Q 70 130 30 30 T 0 0" fill="none" stroke="url(#gold-gradient)" stroke-width="2" stroke-linecap="round"/>
+              <!-- Flowers -->
+              <circle cx="70" cy="130" r="8" fill="url(#gold-gradient)" filter="url(#gold-glow)"/>
+              <circle cx="30" cy="30" r="10" fill="url(#purple-gradient)"/>
+              <circle cx="30" cy="30" r="4" fill="url(#gold-gradient)"/>
+              <!-- Leaves -->
+              <path d="M 110 140 Q 100 145 95 135 Z" fill="url(#gold-gradient)"/>
+              <path d="M 60 100 Q 45 100 50 85 Z" fill="url(#gold-gradient)"/>
+            </svg>
+            
+            <!-- Additional subtle floral vectors in other corners -->
+            <svg class="floral-svg top-right-floral" viewBox="0 0 100 100">
+              <path d="M 100 0 Q 40 10 20 80" fill="none" stroke="url(#gold-gradient)" stroke-width="1.5"/>
+              <circle cx="50" cy="20" r="5" fill="url(#gold-gradient)"/>
+            </svg>
+            <svg class="floral-svg bottom-left-floral" viewBox="0 0 100 100">
+              <path d="M 0 100 Q 60 90 80 20" fill="none" stroke="url(#gold-gradient)" stroke-width="1.5"/>
+              <circle cx="50" cy="80" r="5" fill="url(#gold-gradient)"/>
+            </svg>
+          </div>
+
+          <!-- Glassmorphic Letter Card -->
+          <div class="letter-card">
+            <div class="letter-header">
+              <h3 class="salutation">Dear love,</h3>
+            </div>
+            
+            <!-- Scrollable writing space -->
+            <div class="letter-body-wrapper">
+              <div class="letter-paper">
+                <p id="letter-text" class="letter-text-content">
+                  <!-- JS typewriter will inject text here -->
+                </p>
+                <!-- Blinking cursor -->
+                <span class="typewriter-cursor">|</span>
+              </div>
+            </div>
+
+            <div class="letter-footer">
+              <p class="closing">With all my love,</p>
+              <p class="signature">Yours Always</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Navigation back to beginning -->
+        <div class="restart-wrapper">
+          <button id="restart-btn" class="text-link-btn">
+            <i class="fa-solid fa-rotate-left"></i> Start Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- JS Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
